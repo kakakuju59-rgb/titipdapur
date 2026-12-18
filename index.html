@@ -710,6 +710,70 @@
               totalEarnings: 0
             },
             {
+              id: 'u-courier-3',
+              role: 'kurir',
+              name: 'Bang Rizal',
+              email: 'rizal@titipdapur.id',
+              password: '123456',
+              phone: '081360551234',
+              district: 'Syiah Kuala',
+              vehicle: 'Honda Vario — BL 5120 AD',
+              docName: 'KTP_SIM_Rizal.jpg',
+              status: 'Terverifikasi',
+              isOnline: true,
+              rating: 4.8,
+              completedCount: 9,
+              totalEarnings: 54000
+            },
+            {
+              id: 'u-courier-4',
+              role: 'kurir',
+              name: 'Bang Dedi',
+              email: 'dedi@titipdapur.id',
+              password: '123456',
+              phone: '085260334455',
+              district: 'Kuta Alam',
+              vehicle: 'Yamaha NMAX — BL 3309 AE',
+              docName: 'KTP_SIM_Dedi.jpg',
+              status: 'Terverifikasi',
+              isOnline: true,
+              rating: 4.9,
+              completedCount: 18,
+              totalEarnings: 108000
+            },
+            {
+              id: 'u-courier-5',
+              role: 'kurir',
+              name: 'Bang Hendra',
+              email: 'hendra@titipdapur.id',
+              password: '123456',
+              phone: '081269772211',
+              district: 'Baiturrahman',
+              vehicle: 'Honda Scoopy — BL 6412 AF',
+              docName: 'KTP_SIM_Hendra.jpg',
+              status: 'Terverifikasi',
+              isOnline: true,
+              rating: 4.7,
+              completedCount: 11,
+              totalEarnings: 66000
+            },
+            {
+              id: 'u-courier-6',
+              role: 'kurir',
+              name: 'Bang Rahmat',
+              email: 'rahmat@titipdapur.id',
+              password: '123456',
+              phone: '085370889944',
+              district: 'Peunayong',
+              vehicle: 'Suzuki Nex — BL 2198 AG',
+              docName: 'KTP_SIM_Rahmat.jpg',
+              status: 'Terverifikasi',
+              isOnline: true,
+              rating: 4.8,
+              completedCount: 7,
+              totalEarnings: 42000
+            },
+            {
               id: 'u-admin-1',
               role: 'admin',
               name: 'Hafiz Admin',
@@ -1038,6 +1102,17 @@
         if (typeof o.proofName === 'undefined') o.proofName = '';
         if (typeof o.paymentDeadline === 'undefined') o.paymentDeadline = null;
       });
+      if (!Array.isArray(db.deletedUserIds)) db.deletedUserIds = [];
+      // Pastikan akun demo kurir lintas kecamatan tersedia (kecuali yang sengaja sudah dihapus)
+      const seedSnapshot = createSeedData();
+      let usersAdded = false;
+      seedSnapshot.users.forEach(su => {
+        if (su.role === 'kurir' && !db.deletedUserIds.includes(su.id) && !db.users.some(u => u.id === su.id || u.email === su.email)) {
+          db.users.push(su);
+          usersAdded = true;
+        }
+      });
+      if (usersAdded) saveState();
 
       // UI state
       let ui = {
@@ -1278,10 +1353,42 @@
                 <button type="button" data-action="quick-login" data-email="kurir@titipdapur.id"
                   class="text-left p-2.5 rounded-xl border border-indigo-200 bg-indigo-50/60 hover:bg-indigo-100 transition">
                   <div class="flex items-center justify-between">
-                    <span class="text-sm font-semibold text-slate-800">Kurir / Ojek</span>
-                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white text-indigo-700">Mitra</span>
+                    <span class="text-sm font-semibold text-slate-800">Bang Fajar</span>
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white text-indigo-700">Darussalam</span>
                   </div>
                   <p class="text-xs text-slate-500 mt-0.5 truncate">kurir@titipdapur.id</p>
+                </button>
+                <button type="button" data-action="quick-login" data-email="rizal@titipdapur.id"
+                  class="text-left p-2.5 rounded-xl border border-indigo-200 bg-indigo-50/60 hover:bg-indigo-100 transition">
+                  <div class="flex items-center justify-between">
+                    <span class="text-sm font-semibold text-slate-800">Bang Rizal</span>
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white text-indigo-700">Syiah Kuala</span>
+                  </div>
+                  <p class="text-xs text-slate-500 mt-0.5 truncate">rizal@titipdapur.id</p>
+                </button>
+                <button type="button" data-action="quick-login" data-email="dedi@titipdapur.id"
+                  class="text-left p-2.5 rounded-xl border border-indigo-200 bg-indigo-50/60 hover:bg-indigo-100 transition">
+                  <div class="flex items-center justify-between">
+                    <span class="text-sm font-semibold text-slate-800">Bang Dedi</span>
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white text-indigo-700">Kuta Alam</span>
+                  </div>
+                  <p class="text-xs text-slate-500 mt-0.5 truncate">dedi@titipdapur.id</p>
+                </button>
+                <button type="button" data-action="quick-login" data-email="hendra@titipdapur.id"
+                  class="text-left p-2.5 rounded-xl border border-indigo-200 bg-indigo-50/60 hover:bg-indigo-100 transition">
+                  <div class="flex items-center justify-between">
+                    <span class="text-sm font-semibold text-slate-800">Bang Hendra</span>
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white text-indigo-700">Baiturrahman</span>
+                  </div>
+                  <p class="text-xs text-slate-500 mt-0.5 truncate">hendra@titipdapur.id</p>
+                </button>
+                <button type="button" data-action="quick-login" data-email="rahmat@titipdapur.id"
+                  class="text-left p-2.5 rounded-xl border border-indigo-200 bg-indigo-50/60 hover:bg-indigo-100 transition">
+                  <div class="flex items-center justify-between">
+                    <span class="text-sm font-semibold text-slate-800">Bang Rahmat</span>
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white text-indigo-700">Peunayong</span>
+                  </div>
+                  <p class="text-xs text-slate-500 mt-0.5 truncate">rahmat@titipdapur.id</p>
                 </button>
               </div>
               <button type="button" data-action="quick-login" data-email="admin@titipdapur.id"
@@ -1549,6 +1656,14 @@
                     <i data-lucide="shopping-cart" class="w-4 h-4"></i>
                     <span class="hidden sm:inline">Keranjang</span>
                     <span class="px-1.5 py-0.5 text-[11px] font-bold rounded-full bg-white text-skybrand-700">${cartCount}</span>
+                  </button>
+                ` : ''}
+
+                ${user.role !== 'admin' ? `
+                  <button type="button" data-action="confirm-delete-self" title="Hapus akun saya"
+                    class="px-2.5 py-2 rounded-xl border border-rose-200 bg-rose-50/60 hover:bg-rose-100 text-rose-700 text-xs font-semibold transition flex items-center gap-1">
+                    <i data-lucide="user-x" class="w-4 h-4"></i>
+                    <span class="hidden md:inline">Hapus Akun</span>
                   </button>
                 ` : ''}
 
@@ -2650,6 +2765,7 @@
                         <th class="px-4 py-3">Email</th>
                         <th class="px-4 py-3">Area</th>
                         <th class="px-4 py-3">Status</th>
+                        <th class="px-4 py-3 text-right">Aksi</th>
                       </tr>
                     </thead>
                     <tbody class="divide-y divide-skybrand-100">
@@ -2660,6 +2776,16 @@
                           <td class="px-4 py-3 text-xs text-slate-600">${escapeHtml(u.email)}</td>
                           <td class="px-4 py-3 text-xs text-slate-600">${escapeHtml(u.district || '-')}</td>
                           <td class="px-4 py-3">${statusBadge(u.status || 'Aktif')}</td>
+                          <td class="px-4 py-3 text-right">
+                            ${u.id === ui.currentUser.id ? `
+                              <span class="text-[11px] font-semibold text-slate-400">Akun aktif</span>
+                            ` : `
+                              <button type="button" data-action="confirm-delete-user" data-user-id="${u.id}"
+                                class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold transition">
+                                Hapus
+                              </button>
+                            `}
+                          </td>
                         </tr>
                       `).join('')}
                     </tbody>
@@ -3075,6 +3201,90 @@
             showToast(`Masuk sebagai ${user.name} (${user.role})`);
             render();
           }
+          return;
+        }
+        if (action === 'confirm-delete-self' || action === 'confirm-delete-user') {
+          const targetId = action === 'confirm-delete-self'
+            ? (ui.currentUser ? ui.currentUser.id : '')
+            : el.getAttribute('data-user-id');
+          const target = getUser(targetId);
+          if (!target) return;
+          const isSelf = ui.currentUser && target.id === ui.currentUser.id;
+          if (target.role === 'admin' && isSelf) {
+            showToast('Akun Super Admin yang sedang aktif tidak bisa dihapus sendiri.', 'warning');
+            return;
+          }
+          const extraNote = target.role === 'penjual'
+            ? 'Toko terkait tetap tersimpan agar riwayat pesanan tidak rusak, namun akses penjual dilepas.'
+            : target.role === 'kurir'
+              ? 'Pesanan aktif yang belum selesai akan dikembalikan ke antrean kurir.'
+              : 'Data riwayat pesanan lama tetap aman tersimpan untuk pencatatan.';
+          openModal(`
+            <div class="space-y-4">
+              <div class="flex items-start gap-3">
+                <div class="w-10 h-10 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center shrink-0">
+                  <i data-lucide="user-x" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <h3 class="text-base font-extrabold text-slate-900">${isSelf ? 'Hapus Akun Saya?' : 'Hapus Akun Pengguna?'}</h3>
+                  <p class="text-xs text-slate-600 mt-1">
+                    Akun <strong>${escapeHtml(target.name)}</strong> (${escapeHtml(target.email)}) akan dihapus secara permanen dari aplikasi.
+                  </p>
+                </div>
+              </div>
+              <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900">
+                ${extraNote}
+              </div>
+              <div class="flex justify-end gap-2 pt-2 border-t border-slate-100">
+                <button type="button" data-action="close-modal" class="px-4 py-2 rounded-xl border border-slate-200 text-slate-700 text-xs font-bold hover:bg-slate-50">Batal</button>
+                <button type="button" data-action="execute-delete-user" data-user-id="${target.id}" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-sm">Ya, Hapus Akun</button>
+              </div>
+            </div>
+          `);
+          return;
+        }
+        if (action === 'execute-delete-user') {
+          const targetId = el.getAttribute('data-user-id');
+          const target = getUser(targetId);
+          if (!target) {
+            closeModal();
+            return;
+          }
+          const isSelf = ui.currentUser && target.id === ui.currentUser.id;
+          if (!Array.isArray(db.deletedUserIds)) db.deletedUserIds = [];
+          if (!db.deletedUserIds.includes(targetId)) db.deletedUserIds.push(targetId);
+
+          // Lepas kurir dari pesanan yang belum selesai
+          if (target.role === 'kurir') {
+            db.orders.forEach(o => {
+              if (o.courierId === targetId && o.status !== 'Selesai' && o.status !== 'Ditolak') {
+                o.courierId = null;
+                o.courierName = null;
+                o.courierVehicle = null;
+                if (o.status === 'Kurir Mengantar') o.status = 'Siap Diambil Kurir';
+              }
+            });
+          }
+          // Lepas ownerId toko jika akun penjual dihapus
+          if (target.role === 'penjual') {
+            db.stores.forEach(s => {
+              if (s.ownerId === targetId) s.ownerId = null;
+            });
+          }
+
+          db.users = db.users.filter(u => u.id !== targetId);
+          saveState();
+          closeModal();
+
+          if (isSelf) {
+            ui.currentUser = null;
+            ui.cart = [];
+            ui.cartOpen = false;
+            showToast(`Akun ${target.name} berhasil dihapus.`);
+          } else {
+            showToast(`Akun ${target.name} berhasil dihapus oleh Super Admin.`);
+          }
+          render();
           return;
         }
         if (action === 'logout') {
