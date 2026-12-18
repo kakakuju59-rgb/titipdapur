@@ -612,6 +612,58 @@
               status: 'Aktif'
             },
             {
+              id: 'u-buyer-3',
+              role: 'pembeli',
+              name: 'Nanda Pratama',
+              email: 'nanda@titipdapur.id',
+              password: '123456',
+              phone: '081360448811',
+              district: 'Syiah Kuala',
+              addressType: 'Kos',
+              address: 'Jl. T. Nyak Arief Gg. Kampus No. 9, Lamnyong',
+              landmark: 'Kost Biru lantai 2 kamar 04',
+              status: 'Aktif'
+            },
+            {
+              id: 'u-buyer-4',
+              role: 'pembeli',
+              name: 'Ibu Cut Meutia',
+              email: 'meutia@titipdapur.id',
+              password: '123456',
+              phone: '085260991133',
+              district: 'Baiturrahman',
+              addressType: 'Rumah',
+              address: 'Jl. Cut Nyak Dhien No. 22, Neusu',
+              landmark: 'Rumah pagar hijau dekat simpang',
+              status: 'Aktif'
+            },
+            {
+              id: 'u-buyer-5',
+              role: 'pembeli',
+              name: 'Farhan Hakim',
+              email: 'farhan@titipdapur.id',
+              password: '123456',
+              phone: '082169553377',
+              district: 'Lampineung',
+              addressType: 'Kos',
+              address: 'Jl. T. Iskandar Lr. Sejahtera No. 5, Lampineung',
+              landmark: 'Samping laundry, pintu kayu',
+              status: 'Aktif'
+            },
+            {
+              id: 'u-buyer-6',
+              role: 'pembeli',
+              name: 'Siti Zulaikha',
+              email: 'siti@titipdapur.id',
+              password: '123456',
+              phone: '081370224499',
+              district: 'Peunayong',
+              addressType: 'Rumah',
+              address: 'Jl. Ahmad Yani No. 17, Peunayong',
+              landmark: 'Dekat apotek & kedai kopi',
+              status: 'Aktif'
+            },
+            {
               id: 'u-seller-1',
               role: 'penjual',
               name: 'Mak Cut',
@@ -1107,7 +1159,7 @@
       const seedSnapshot = createSeedData();
       let usersAdded = false;
       seedSnapshot.users.forEach(su => {
-        if (su.role === 'kurir' && !db.deletedUserIds.includes(su.id) && !db.users.some(u => u.id === su.id || u.email === su.email)) {
+        if ((su.role === 'kurir' || su.role === 'pembeli') && !db.deletedUserIds.includes(su.id) && !db.users.some(u => u.id === su.id || u.email === su.email)) {
           db.users.push(su);
           usersAdded = true;
         }
@@ -1313,10 +1365,50 @@
                 <button type="button" data-action="quick-login" data-email="pelanggan@titipdapur.id"
                   class="text-left p-2.5 rounded-xl border border-skybrand-200 bg-skybrand-50/60 hover:bg-skybrand-100 transition">
                   <div class="flex items-center justify-between">
-                    <span class="text-sm font-semibold text-slate-800">Pelanggan</span>
-                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white text-skybrand-700">Kos</span>
+                    <span class="text-sm font-semibold text-slate-800">Rina Putri</span>
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white text-skybrand-700">Darussalam</span>
                   </div>
                   <p class="text-xs text-slate-500 mt-0.5 truncate">pelanggan@titipdapur.id</p>
+                </button>
+                <button type="button" data-action="quick-login" data-email="aminah@titipdapur.id"
+                  class="text-left p-2.5 rounded-xl border border-skybrand-200 bg-skybrand-50/60 hover:bg-skybrand-100 transition">
+                  <div class="flex items-center justify-between">
+                    <span class="text-sm font-semibold text-slate-800">Ibu Aminah</span>
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white text-skybrand-700">Kuta Alam</span>
+                  </div>
+                  <p class="text-xs text-slate-500 mt-0.5 truncate">aminah@titipdapur.id</p>
+                </button>
+                <button type="button" data-action="quick-login" data-email="nanda@titipdapur.id"
+                  class="text-left p-2.5 rounded-xl border border-skybrand-200 bg-skybrand-50/60 hover:bg-skybrand-100 transition">
+                  <div class="flex items-center justify-between">
+                    <span class="text-sm font-semibold text-slate-800">Nanda Pratama</span>
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white text-skybrand-700">Syiah Kuala</span>
+                  </div>
+                  <p class="text-xs text-slate-500 mt-0.5 truncate">nanda@titipdapur.id</p>
+                </button>
+                <button type="button" data-action="quick-login" data-email="meutia@titipdapur.id"
+                  class="text-left p-2.5 rounded-xl border border-skybrand-200 bg-skybrand-50/60 hover:bg-skybrand-100 transition">
+                  <div class="flex items-center justify-between">
+                    <span class="text-sm font-semibold text-slate-800">Ibu Cut Meutia</span>
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white text-skybrand-700">Baiturrahman</span>
+                  </div>
+                  <p class="text-xs text-slate-500 mt-0.5 truncate">meutia@titipdapur.id</p>
+                </button>
+                <button type="button" data-action="quick-login" data-email="farhan@titipdapur.id"
+                  class="text-left p-2.5 rounded-xl border border-skybrand-200 bg-skybrand-50/60 hover:bg-skybrand-100 transition">
+                  <div class="flex items-center justify-between">
+                    <span class="text-sm font-semibold text-slate-800">Farhan Hakim</span>
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white text-skybrand-700">Lampineung</span>
+                  </div>
+                  <p class="text-xs text-slate-500 mt-0.5 truncate">farhan@titipdapur.id</p>
+                </button>
+                <button type="button" data-action="quick-login" data-email="siti@titipdapur.id"
+                  class="text-left p-2.5 rounded-xl border border-skybrand-200 bg-skybrand-50/60 hover:bg-skybrand-100 transition">
+                  <div class="flex items-center justify-between">
+                    <span class="text-sm font-semibold text-slate-800">Siti Zulaikha</span>
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white text-skybrand-700">Peunayong</span>
+                  </div>
+                  <p class="text-xs text-slate-500 mt-0.5 truncate">siti@titipdapur.id</p>
                 </button>
                 <button type="button" data-action="quick-login" data-email="penjual@titipdapur.id"
                   class="text-left p-2.5 rounded-xl border border-cyan-200 bg-cyan-50/60 hover:bg-cyan-100 transition">
